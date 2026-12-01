@@ -1,0 +1,10 @@
+const assert = require('assert');
+const { validate } = require('./server.js');
+assert(validate({ q: 'hi', ctx: [{ t: 'a', x: 'b' }] }));
+assert(!validate({ q: '', ctx: [{ t: 'a', x: 'b' }] }));
+assert(!validate({ q: 'hi', ctx: [] }));
+assert(!validate({ q: 'x'.repeat(201), ctx: [{ t: 'a', x: 'b' }] }));
+assert(!validate({ q: 'hi', ctx: Array(7).fill({ t: 'a', x: 'b' }) }));
+assert(!validate({ q: 'hi', ctx: [{ t: 'a', x: 'b'.repeat(1801) }] }));
+console.log('validate ok');
+process.exit(0);
